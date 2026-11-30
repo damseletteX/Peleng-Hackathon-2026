@@ -100,3 +100,9 @@ temp/
 # OS
 Thumbs.db
 Desktop.ini
+
+# docker
+*.tar
+*.tar.gz
+*.docker
+docker-data/

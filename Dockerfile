@@ -2,8 +2,19 @@ FROM python:3.12-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgl1 \
+    libegl1 \
     libglib2.0-0 \
     ffmpeg \
+    libsm6 \
+    libice6 \
+    libxcb-cursor0 \
+    libxcb-icccm4 \
+    libxcb-image0 \
+    libxcb-keysyms1 \
+    libxcb-render-util0 \
+    libxcb-xinerama0 \
+    libxcb-xkb1 \
+    libxkbcommon-x11-0 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
@@ -20,9 +31,8 @@ RUN uv sync --locked --no-dev
 
 ENV PATH="/app/.venv/bin:$PATH"
 
-# Python будет выводить логи сразу
-ENV PYTHONBUFFERED=1
+ENV PYTHONUNBUFFERED=1
 
 ENTRYPOINT ["python", "-m", "mv3d"]
 
-CMD ["check && python -m mv3d csv"]
+CMD ["ui"]
